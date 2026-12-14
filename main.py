@@ -1,15 +1,15 @@
 import os
 
 LINE = (
-    "3% and negotiating: plug me in now and I'll forget the 47 "
-    "screenshots of your ex you took at 1:12 a.m."
+    "Last will, 3%: I leave my charger to the drawer, my 214 unread "
+    "notifications to you, and this final buzz to whoever finally looks up."
 )
 
 
 def main():
-    assert 1 <= len(LINE) <= 200, "entry must be 1-200 characters"
-    assert len(LINE.split()) <= 25, "entry must be at most 25 words"
-    assert "\n" not in LINE and "  " not in LINE, "single line, no double spaces"
+    assert 1 <= len(LINE) <= 200, "entry outside 1-200 char gate"
+    assert len(LINE.split()) <= 25, "entry over 25 word cap"
+    assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
